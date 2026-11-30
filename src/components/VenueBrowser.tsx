@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { Building2, MapPin, Search } from "lucide-react";
+import { MapPin, Search } from "lucide-react";
 import clsx from "clsx";
 import { LOCATIONS, SPORTS, VENUES, rentalTypes, type RentalType } from "@/lib/venues";
 import { VenueCard } from "./VenueCard";
@@ -81,16 +81,6 @@ export function VenueBrowser() {
             <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
             <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder={mode === "retail" ? "Cari venue, olahraga, atau lokasi…" : "Cari venue atau ruangan…"} className={field} />
           </label>
-          {mode === "event" && (
-            <label className="relative sm:w-48">
-              <span className="sr-only">Tipe penyewaan</span>
-              <Building2 className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
-              <select value={sport} onChange={(e) => setSport(e.target.value)} className={select}>
-                <option value="">Semua tipe sewa</option>
-                {TYPE_CARDS.map((c) => <option key={c.type} value={c.type}>{c.type}</option>)}
-              </select>
-            </label>
-          )}
           <label className="relative sm:w-48">
             <span className="sr-only">Kawasan</span>
             <MapPin className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
@@ -101,6 +91,22 @@ export function VenueBrowser() {
             </select>
           </label>
           <button type="submit" className={buttonVariants({ variant: "cta", className: "h-11" })}>Cari</button>
+        </div>
+        <div role="group" aria-label={mode === "retail" ? "Filter olahraga" : "Filter tipe penyewaan"} className="-mx-3 mt-3 flex min-w-0 gap-2 overflow-x-auto border-t px-3 pt-3 [scrollbar-width:none] sm:-mx-4 sm:flex-wrap sm:px-4">
+          {["", ...(mode === "retail" ? SPORTS : TYPE_CARDS.map((c) => c.type))].map((s) => (
+            <button
+              key={s || "all"}
+              type="button"
+              aria-pressed={sport === s}
+              onClick={() => setSport(sport === s ? "" : s)}
+              className={clsx(
+                "h-9 shrink-0 whitespace-nowrap rounded-full px-4 text-sm font-semibold outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50",
+                sport === s ? "bg-primary text-primary-foreground" : "bg-muted text-primary hover:bg-muted/70",
+              )}
+            >
+              {s || "Semua"}
+            </button>
+          ))}
         </div>
       </form>
 
