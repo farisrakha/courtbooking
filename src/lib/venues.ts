@@ -36,6 +36,7 @@ export type Venue = {
   packages?: Package[];
   rooms?: Room[];
   comingSoon?: boolean;
+  tour?: string; // 360° virtual tour URL, shown in a popup on the venue page
 };
 
 export const SPORTS = ["Tenis", "Bulu Tangkis", "Futsal & Basket", "Aquatic", "Panahan", "Panjat Tebing", "Mini Soccer"] as const;
@@ -45,11 +46,15 @@ export type Location = (typeof LOCATIONS)[number];
 export const RENTAL_TYPES = ["Retail", "Event", "Tribun", "Ruangan"] as const;
 export type RentalType = (typeof RENTAL_TYPES)[number];
 
+// ponytail: placeholder, one demo tour for every venue until LPUK sends a tour per venue
+const DEMO_TOUR = "https://epic.spindonesia.com/menpora/menpora.html";
+
 const img = (...names: string[]) => names.map((n) => `/images/venues/${n}.webp`);
 
 export const VENUES: Venue[] = [
   {
     slug: "tenis-senayan",
+    tour: DEMO_TOUR,
     name: "Lapangan Tenis Senayan",
     sport: "Tenis",
     location: "Senayan",
@@ -71,6 +76,7 @@ export const VENUES: Venue[] = [
   },
   {
     slug: "bulu-tangkis-senayan",
+    tour: DEMO_TOUR,
     name: "Lapangan Bulu Tangkis Senayan",
     sport: "Bulu Tangkis",
     location: "Senayan",
@@ -90,6 +96,7 @@ export const VENUES: Venue[] = [
   },
   {
     slug: "gor-popki-cibubur",
+    tour: DEMO_TOUR,
     name: "GOR POPKI Cibubur",
     sport: "Futsal & Basket",
     location: "Cibubur",
@@ -114,6 +121,7 @@ export const VENUES: Venue[] = [
   },
   {
     slug: "aquatic-cibubur",
+    tour: DEMO_TOUR,
     name: "Aquatic Center Cibubur",
     sport: "Aquatic",
     location: "Cibubur",
@@ -137,6 +145,7 @@ export const VENUES: Venue[] = [
   },
   {
     slug: "panahan-cibubur",
+    tour: DEMO_TOUR,
     name: "Lapangan Panahan Cibubur",
     sport: "Panahan",
     location: "Cibubur",
@@ -158,6 +167,7 @@ export const VENUES: Venue[] = [
   },
   {
     slug: "panjat-tebing-cibubur",
+    tour: DEMO_TOUR,
     name: "Wall Climbing Cibubur",
     sport: "Panjat Tebing",
     location: "Cibubur",
@@ -174,6 +184,7 @@ export const VENUES: Venue[] = [
   },
   {
     slug: "mini-soccer-cibubur",
+    tour: DEMO_TOUR,
     name: "Lapangan Mini Soccer Cibubur",
     sport: "Mini Soccer",
     location: "Cibubur",
@@ -191,6 +202,7 @@ export const VENUES: Venue[] = [
   },
   {
     slug: "mezzanine-gor-utara",
+    tour: DEMO_TOUR,
     name: "Ruangan Mezzanine GOR Utara",
     location: "Senayan", // ponytail: placeholder, confirm where GOR Utara is
     address: "GOR Utara",
