@@ -61,12 +61,12 @@ async function VenueDetail({ params }: { params: Promise<{ slug: string }> }) {
                 <DialogTrigger className="absolute bottom-3 right-3 inline-flex items-center gap-2 rounded-full bg-background/75 px-4 py-2 text-sm font-semibold text-primary shadow-sm backdrop-blur-md transition hover:bg-background focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
                   <Rotate3d className="size-4" aria-hidden /> Virtual tour
                 </DialogTrigger>
-                <DialogContent aria-describedby={undefined} className="w-[calc(100%-2rem)] gap-0 overflow-hidden p-0 sm:max-w-5xl">
+                <DialogContent aria-describedby={undefined} className="w-[calc(100%-2rem)] gap-0 overflow-hidden p-0 sm:max-w-3xl">
                   <DialogTitle className="px-4 py-3 pr-12 text-integrity">Virtual tour · {v.name}</DialogTitle>
                   <iframe
                     src={v.tour}
                     title={`Virtual tour ${v.name}`}
-                    className="aspect-[3/4] w-full border-0 bg-platinum sm:aspect-video"
+                    className="h-[55dvh] w-full border-0 bg-platinum sm:h-auto sm:aspect-video"
                     allow="fullscreen; gyroscope; accelerometer; xr-spatial-tracking"
                     allowFullScreen
                   />
